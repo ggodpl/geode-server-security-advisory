@@ -5,7 +5,7 @@
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.57.0 through v0.61.3 |
 | Fixed in | v0.61.4 ([ece0653](https://github.com/geode-sdk/server/commit/ece065350aea65589666511b63a62566d984287f)) |
-| CWE | CWE-918 (primary), CWE-693, CWE-184, CWE-204 (contributing) |
+| CWE | CWE-918 (primary), CWE-184, CWE-204 (contributing) |
 | CVSS 3.1 | 5.0 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N |
 | CVSS 4.0 | 5.3 - CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N |
 | Reporter | ggodpl |
@@ -75,14 +75,13 @@ Instead of relying on just the DNS resolver, add a custom redirect policy that w
 Don't show raw reqwest errors to users. Unify Zip and Reqwest paths when returning an error.
 
 ### Mitigation recommendation
-Since no fix is available yet, operators may add an egress firewall blocking internal ranges from the server process.
+Operators may add an egress firewall blocking internal ranges from the server process.
 
 ## Detection
 Operators may inspect the egress firewall logs, reqwest errors in server logs, and look for IP-literal download URLs in stored mod versions.
 
 ## Weaknesses
 - **CWE-918** Server-Side Request Forgery - Geode Server can be tricked into making requests to internal destinations on attacker's behalf
-- **CWE-693** Protection Mechanism Failure - Geode Server's SSRF protection fails to check IP-literal URLs
 - **CWE-184** Incomplete List of Disallowed Inputs - Geode Server's SSRF protection has an incomplete list of dangerous IP addresses
 - **CWE-204** Observable Response Discrepancy - Geode Server responds differently depending on where the fetch fails, giving the attacker an oracle for probing
 

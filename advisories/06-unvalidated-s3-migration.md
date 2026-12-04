@@ -5,7 +5,7 @@
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.56.0 through v0.61.3 |
 | Fixed in | v0.61.4 ([a06a93d](https://github.com/geode-sdk/server/commit/a06a93d8d81aa14aae110ee82e99925c28e1e705)) |
-| CWE | CWE-345 (primary), CWE-354, CWE-367, CWE-390 |
+| CWE | CWE-354 (primary), CWE-367, CWE-252 |
 | CVSS 3.1 | 7.1 - CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N |
 | CVSS 4.0 | 4.9 - CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:H/SI:N/SA:N |
 | Reporter | ggodpl |
@@ -187,10 +187,9 @@ Instead of downloading with no validation, use a hash-comparing download functio
 Operators may recompute hashes of S3 objects and compare them to the stored version hashes.
 
 ## Weaknesses
-- **CWE-345** Insufficient Verification of Data Authenticity - Geode Server insufficiently verifies the migrated download link is the already-verified download link provided during mod version creation
 - **CWE-354** Improper Validation of Integrity Check Value - Geode Server does not compare the downloaded resource's hash with the stored version hash
 - **CWE-367** Time-of-check Time-of-use (TOCTOU) Race Condition - Geode Server checks the resource's validity at a different time than when it's used
-- **CWE-390** Detection of Error Condition Without Action - Geode Server drops S3 failures without any action
+- **CWE-252** Unchecked Return Value - Geode Server never checks the return value of `send_s3_task`
 
 ## CVSS rationale
 ### Privileges required

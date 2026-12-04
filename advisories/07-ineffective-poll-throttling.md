@@ -5,7 +5,7 @@
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.1.0 through v0.61.3 |
 | Fixed in | v0.61.4 ([54feafa](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)) |
-| CWE | CWE-799 (primary), CWE-755, CWE-367 |
+| CWE | CWE-799 (primary), CWE-460, CWE-367 |
 | CVSS 3.1 | 7.5 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H |
 | CVSS 4.0 | 8.7 - CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N |
 | Reporter | ggodpl |
@@ -117,7 +117,7 @@ pub async fn slow_down(uuid: Uuid, new_interval: Option<i32>, conn: &mut PgConne
 
 ## Weaknesses
 - **CWE-799** Improper Control of Interaction Frequency - Geode Server fails to restrict how often the user can poll
-- **CWE-755** Improper Handling of Exceptional Conditions - Geode Server's transaction rollback causes a side effect
+- **CWE-460** Improper Cleanup of Thrown Exceptions - Geode Server rollbs back a transaction on `authorization_pending`/`slow_down`, which wrongly discards the poll timestamp
 - **CWE-367** Time-of-check Time-of-use (TOCTOU) Race Condition - Geode Server's poll timestamp check and update are not atomic, allowing multiple requests to go through if they are sent in a quick succession
 
 ## CVSS rationale

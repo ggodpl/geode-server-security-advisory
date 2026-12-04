@@ -77,11 +77,7 @@ In the official fix the endpoint creates a fresh login attempt instead of handin
 Instead of handing out the existing login attempt, always create a fresh one.
 
 ### Mitigation recommendation
-Since no fix is available yet, users should avoid device-flow login on shared networks or VPNs.
-
-Once a fix is available, all sessions should be invalidated.
-
-Users should authenticate with the web flow, which is unaffected.
+Since direct detection is not possible (see [Detection](#detection)), all sessions should be invalidated, prompting all users to log in again.
 
 ## Detection
 Since all hijacked login attempts look like legitimate login attempts, there's no way to reliably detect such sessions.

@@ -5,7 +5,7 @@
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.39.2 through v0.61.1 |
 | Fixed in | v0.61.2 ([7aa519a](https://github.com/geode-sdk/server/commit/7aa519a482b10e24edfa527dfe6421fa03f30b56)) |
-| CWE | CWE-287 (primary), CWE-269 |
+| CWE | CWE-1390 (primary) |
 | CVSS 3.1 | 9.0 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H |
 | CVSS 4.0 | 9.5 - CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H |
 | Reporter | ggodpl |
@@ -121,8 +121,7 @@ The raw `access_token`, application ID or other login details are not stored, so
 Operators may still inspect nginx access logs for `/v1/login/github/token`, unusual logins, unexpected account modifications, suspicious mod releases, suspicious mod approvals, suspicious loader releases or unexpected account verifications/staff privileges. The token endpoint was also used legitimately, so a hit is not necessarily an attack.
 
 ## Weaknesses
-- **CWE-287** Improper Authentication - Geode Server insufficiently verifies the user identity before granting them access
-- **CWE-269** Improper Privilege Management - Geode Server incorrectly elevates a repository-specific token to full account control, allowing the attacker to assume the victim's identity
+- **CWE-1390** Weak Authentication - Geode Server insufficiently verifies the user identity before granting them access
 
 ## CVSS rationale
 ### Scope
