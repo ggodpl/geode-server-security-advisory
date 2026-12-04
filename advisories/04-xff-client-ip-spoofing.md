@@ -5,7 +5,7 @@
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.39.2 through v0.61.3 |
 | Fixed in | v0.61.4 ([d093442](https://github.com/geode-sdk/server/commit/d093442013a91c50767fa3af9290bad6e3259d2d)) |
-| CWE | CWE-348 (primary), CWE-290 |
+| CWE | CWE-348 (primary), CWE-807, CWE-290 |
 | CVSS 3.1 | 5.3 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N |
 | CVSS 4.0 | 6.9 - CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N |
 | Reporter | ggodpl |
@@ -139,6 +139,7 @@ pub async fn start_github_login(
 
 ## Weaknesses
 - **CWE-348** Use of Less Trusted Source - Geode Server uses the user-controlled `X-Forwarded-For` and `Forwarded` headers to determine their IP address
+- **CWE-807** Reliance on Untrusted Inputs in a Security Decision - Geode Server uses the user-controller `X-Forwarded-For` and `Forwarded` headers in login attempt management
 - **CWE-290** Authentication Bypass by Spoofing - This vulnerability enables bypassing the network-locality requirement of [03](./03-ip-bound-login-attempts.md)
 
 ## CVSS rationale
