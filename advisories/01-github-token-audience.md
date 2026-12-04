@@ -69,9 +69,7 @@ For administrators this poses a similar risk, as administrators can mark any acc
 ## Proof of concept
 The following video shows proof of concept. The user authenticates with a GitHub OAuth application called `test`, which is connected to the local Geode Server instance, and logs into the Geode Server. Afterwards, the user goes to an attacker-controlled website and authenticates with a GitHub OAuth application called `Totally the Geode Index`, which despite not being connected to the Geode Server instance is able to perform actions on the account.
 
-<video controls>
-    <source src="../resources/01-github-token-audience-poc.mp4" type="video/mp4">
-</video>
+https://github.com/user-attachments/assets/a6a25856-e57c-4846-b50c-127837b1913e
 
 [YouTube link](https://www.youtube.com/watch?v=ia_s9ASVeH4)
 
