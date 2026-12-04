@@ -117,7 +117,7 @@ pub async fn slow_down(uuid: Uuid, new_interval: Option<i32>, conn: &mut PgConne
 
 ## Weaknesses
 - **CWE-799** Improper Control of Interaction Frequency - Geode Server fails to restrict how often the user can poll
-- **CWE-460** Improper Cleanup of Thrown Exceptions - Geode Server rollbs back a transaction on `authorization_pending`/`slow_down`, which wrongly discards the poll timestamp
+- **CWE-460** Improper Cleanup of Thrown Exception - Geode Server rolls back a transaction on `authorization_pending`/`slow_down`, which wrongly discards the poll timestamp
 - **CWE-367** Time-of-check Time-of-use (TOCTOU) Race Condition - Geode Server's poll timestamp check and update are not atomic, allowing multiple requests to go through if they are sent in a quick succession
 
 ## CVSS rationale
