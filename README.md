@@ -11,7 +11,7 @@ Security advisories for [Geode Server](https://github.com/geode-sdk/server), the
 | [04](advisories/04-xff-client-ip-spoofing.md) | Client IP can be spoofed using X-Forwarded-For and Forwarded headers | 5.3 Medium | 6.9 Medium | Mitigated in production; code fixed in v0.61.4 |
 | [05](advisories/05-ssrf-filter-bypass.md) | SSRF destination validation bypass | 5.0 Medium | 5.3 Medium | Fixed in v0.61.4 |
 | [06](advisories/06-unvalidated-s3-migration.md) | S3 migration path re-fetches without validation | 7.1 High | 5.1 Medium | Fixed in v0.61.4 |
-| [07](advisories/07-ineffective-poll-throttling.md) | Device-flow poll throttling is ineffective | 7.5 High | 8.7 High | Partially fixed in v0.61.4 |
+| [07](advisories/07-ineffective-poll-throttling.md) | Device-flow poll throttling is ineffective | 7.5 High | 8.7 High | Fixed in v0.61.4 |
 
 ## If you run your own Geode Server instance
 - Upgrade to v0.61.4 or later, then invalidate all existing sessions.

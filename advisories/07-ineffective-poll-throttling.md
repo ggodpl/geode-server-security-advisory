@@ -4,7 +4,7 @@
 |-------|-------|
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.1.0 through v0.61.3 |
-| Fixed in | v0.61.4 ([54feafa](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)) (partially) |
+| Fixed in | v0.61.4 ([54feafa](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)) |
 | CWE | CWE-799 (primary), CWE-460, CWE-367 |
 | CVSS 3.1 | 7.5 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H |
 | CVSS 4.0 | 8.7 - CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N |
