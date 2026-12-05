@@ -88,9 +88,6 @@ pub async fn try_poll(uuid: Uuid, conn: &mut PgConnection) -> Result<bool, Datab
 }
 ```
 
-> [!WARNING]
-> Combined with the official and proposed fix for 03, this actually doesn't fix the DoS attack, as each hit will create a new attempt. For fresh attempts, an IP-bound or global rate limit should be used instead.
-
 Don't put the poll throttling mechanism inside of a transaction:
 ```rs
 if !github_login_attempts::try_poll(uuid, &mut pool).await? {
