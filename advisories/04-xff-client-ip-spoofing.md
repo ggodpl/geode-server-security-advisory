@@ -153,14 +153,15 @@ CVSS scores exclude the chain with [03](./03-ip-bound-login-attempts.md).
 - 2026-11-30: Advisory written
 - 2026-12-01: An official fix proposed in #106, pending
 - 2026-12-03: Fix merged
-- 2026-12-04: Fixed release published
 - 2026-12-04: Advisory published
+- 2026-12-05: Fixed release published
 
 ## Important links
 ### Fix
 - [#106](https://github.com/geode-sdk/server/pull/106)
 - [Fix commit](https://github.com/geode-sdk/server/commit/d093442013a91c50767fa3af9290bad6e3259d2d)
 - [v0.61.4 commit](https://github.com/geode-sdk/server/commit/0e8ef6d6589f99a95764d8c270f8f9a5b04fb152)
+- [v0.61.4 release](https://github.com/geode-sdk/server/releases/tag/v0.61.4)
 ### Related advisories
 - [Login attempts bound to client IP (03)](./03-ip-bound-login-attempts.md)
 - [Device-flow poll throttling is ineffective (07)](./07-ineffective-poll-throttling.md)

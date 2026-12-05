@@ -96,13 +96,14 @@ CVSS 3.1 uses S:C and CVSS 4.0 uses SC:L/SI:N/SA:N because internal services are
 - 2026-11-30: Fix proposed in #105, pending review
 - 2026-12-01: Advisory written
 - 2026-12-03: Fix merged
-- 2026-12-04: Fixed release published
 - 2026-12-04: Advisory published
+- 2026-12-05: Fixed release published
 
 ## Important links
 ### Fix
 - [#105](https://github.com/geode-sdk/server/pull/105)
 - [Fix commit](https://github.com/geode-sdk/server/commit/ece065350aea65589666511b63a62566d984287f)
 - [v0.61.4 commit](https://github.com/geode-sdk/server/commit/0e8ef6d6589f99a95764d8c270f8f9a5b04fb152)
+- [v0.61.4 release](https://github.com/geode-sdk/server/releases/tag/v0.61.4)
 ### Related advisories
 - [S3 migration path re-fetches without validation (06)](./06-unvalidated-s3-migration.md)

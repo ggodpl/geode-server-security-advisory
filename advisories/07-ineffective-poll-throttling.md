@@ -131,14 +131,15 @@ CVSS 3.1 uses A:H and CVSS 4.0 uses VA:H because [GitHub limits GitHub Apps and 
 - 2026-11-30: Fix proposed in #105, pending review
 - 2026-12-02: Advisory written
 - 2026-12-03: Fix merged
-- 2026-12-04: Fixed release published
 - 2026-12-04: Advisory published
+- 2026-12-05: Fixed release published
 
 ## Important links
 ### Fix
 - [#105](https://github.com/geode-sdk/server/pull/105)
 - [Fix commit](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)
 - [v0.61.4 commit](https://github.com/geode-sdk/server/commit/0e8ef6d6589f99a95764d8c270f8f9a5b04fb152)
+- [v0.61.4 release](https://github.com/geode-sdk/server/releases/tag/v0.61.4)
 ### Related advisories
 - [Login attempts bound to client IP (03)](./03-ip-bound-login-attempts.md)
 - [Client IP can be spoofed using X-Forwarded-For and Forwarded headers (04)](./04-xff-client-ip-spoofing.md)
