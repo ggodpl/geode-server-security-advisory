@@ -11,10 +11,10 @@
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.36.0 through v0.61.1 allows remote attackers to take over arbitrary Geode accounts by supplying a GitHub access token issued to a different OAuth application, because the `/v1/login/github/token` endpoint does not verify that the token was issued to the server's own OAuth client. Attackers could supply any valid GitHub access token issued for the victim's GitHub account and receive a Geode authentication token, giving them full access to the victim's Geode account.
+[Geode Server](https://github.com/geode-sdk/server) v0.36.0 through v0.61.1 does not verify that a GitHub access token submitted to the `POST /v1/login/github/token` endpoint was issued to the server's own OAuth application. A remote attacker who obtains any valid GitHub access token for a victim's account, including a token with no scopes (for example, by getting the victim to authorize an attacker-controlled OAuth application), can exchange it for a Geode authentication token and take over the victim's Geode account, including verified developer, index staff, or administrator accounts that can publish or approve mod and loader updates.
 
 ## Affected components
-The affected endpoint was [`/v1/login/github/token`](https://github.com/geode-sdk/server/blob/57baa3c97411eb376f1d292cd4c69db5b946b48c/src/http/endpoints/auth/github.rs#L255-L292) until v0.61.2. The faulty GitHub authentication client was available in [`src/auth/github.rs`](https://github.com/geode-sdk/server/blob/57baa3c97411eb376f1d292cd4c69db5b946b48c/src/auth/github.rs#L214-L241).
+The affected endpoint is [`POST /v1/login/github/token`](https://github.com/geode-sdk/server/blob/57baa3c97411eb376f1d292cd4c69db5b946b48c/src/http/endpoints/auth/github.rs#L255-L292). The faulty GitHub authentication client is in [`src/auth/github.rs`](https://github.com/geode-sdk/server/blob/57baa3c97411eb376f1d292cd4c69db5b946b48c/src/auth/github.rs#L214-L241).
 
 ## Root cause
 The `get_user` function did not verify the audience of a GitHub OAuth token, only checking the user the token was issued to, treating the token as proof of identity. This applies to any valid GitHub token scoped to that user, without requiring any OAuth scopes.
@@ -54,7 +54,7 @@ The scopeless consent screen only asks to read public information, which looks h
 Steps:
 - Attacker creates a malicious GitHub OAuth application
 - Attacker creates a place (website, service) where that OAuth application is used for authentication
-- Victim authenticates with the malicious OAuth application
+- Victim authorizes with the malicious OAuth application
 - Attacker uses the created GitHub access token to log into the victim's Geode account
 
 ## Impact
@@ -181,6 +181,8 @@ CVSS 3.1 uses UI:R and CVSS 4.0 uses UI:A because the primary scenario needs the
 - 2026-11-28: Vulnerability acknowledged
 - 2026-11-28: Vulnerability fixed
 - 2026-11-28: Fixed release published
+- 2026-11-30: Advisory written
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Official fix

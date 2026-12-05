@@ -11,13 +11,13 @@
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.57.0 through v0.61.3 does not apply its destination filter to IP-literal URLs or redirect targets. Attackers can use IP-literal URLs to avoid detection and use differing error responses to probe the deployment environment.
+[Geode Server](https://github.com/geode-sdk/server) v0.57.0 through v0.61.3 applies its server-side request forgery (SSRF) destination filter only during DNS resolution, so it is not applied to IP-literal URLs, to redirects to IP-literal targets, or to any request when an outbound proxy is configured. The filter also does not block 6to4, NAT64, IPv4-compatible IPv6, Teredo, or 0.0.0.0/8 addresses. An authenticated attacker can make the server send `GET` requests to internal network destinations, and can use differing responses to determine whether those requests succeeded.
 
 ## Affected components
-The affected components are the [`dns.rs` module](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/dns.rs) and [default HTTP client configuration](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/config.rs#L105-L113).
+The affected components are the [`dns.rs` module](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/dns.rs) and the [default HTTP client configuration](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/config.rs#L105-L113).
 
 ## Root cause
-SSRF protection uses a reqwest DNS resolver to call the `is_disallowed_ip` function which checks for potentially dangerous IP addresses. DNS resolution is skipped for IP-literal targets, so that path can only be reached if the domain name resolves to an IP address caught by `is_disallowed_ip`.
+SSRF protection uses a reqwest DNS resolver to call the `is_disallowed_ip` function which checks for potentially dangerous IP addresses. DNS resolution is skipped for IP-literal targets, so that function is only useful if the domain name resolves to an IP address caught by `is_disallowed_ip`.
 
 Additionally, `is_disallowed_ip` has several gaps:
 - 6to4
@@ -94,8 +94,10 @@ CVSS 3.1 uses S:C and CVSS 4.0 uses SC:L/SI:N/SA:N because internal services are
 - 2026-11-26: Vulnerability reported
 - 2026-11-28: Vulnerability acknowledged
 - 2026-11-30: Fix proposed in #105, pending review
+- 2026-12-01: Advisory written
 - 2026-12-03: Fix merged
 - 2026-12-04: Fixed release published
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Fix

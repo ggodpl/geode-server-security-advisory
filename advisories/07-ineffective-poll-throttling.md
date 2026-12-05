@@ -4,14 +4,14 @@
 |-------|-------|
 | Product | [geode-sdk/server](https://github.com/geode-sdk/server/) (Geode Server) |
 | Affected versions | v0.1.0 through v0.61.3 |
-| Fixed in | v0.61.4 ([54feafa](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)) |
+| Fixed in | v0.61.4 ([54feafa](https://github.com/geode-sdk/server/commit/54feafa2e813f75a66d2d21a5212727a74e1cd72)) (partially) |
 | CWE | CWE-799 (primary), CWE-460, CWE-367 |
 | CVSS 3.1 | 7.5 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H |
 | CVSS 4.0 | 8.7 - CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N |
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.1.0 through v0.61.3 sets the last poll time in a transaction that will fail until the user completes the GitHub authentication flow and checks it with a separate query. Attackers can hammer the endpoint without any throttling and two separate polls can race.
+[Geode Server](https://github.com/geode-sdk/server) v0.1.0 through v0.61.3 does not effectively rate-limit the `POST /v1/login/github/poll` endpoint. The last poll time is recorded inside a database transaction that is rolled back whenever GitHub responds with `authorization_pending` or `slow_down`, the interval check and update are not atomic, and `slow_down` responses are ignored. An unauthenticated attacker can poll a login attempt without throttling, causing the server to send unthrottled OAuth token requests to GitHub and exhaust the GitHub rate limit shared by all logins, which block authentication for all users for up to an hour and can be repeated.
 
 ## Affected components
 The affected endpoint is [`v1/login/github/poll`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L146-L245).
@@ -88,6 +88,9 @@ pub async fn try_poll(uuid: Uuid, conn: &mut PgConnection) -> Result<bool, Datab
 }
 ```
 
+> [!WARNING]
+> Combined with the official and proposed fix for 03, this actually doesn't fix the DoS attack, as each hit will create a new attempt. For fresh attempts, an IP-bound or global rate limit should be used instead.
+
 Don't put the poll throttling mechanism inside of a transaction:
 ```rs
 if !github_login_attempts::try_poll(uuid, &mut pool).await? {
@@ -129,8 +132,10 @@ CVSS 3.1 uses A:H and CVSS 4.0 uses VA:H because [GitHub limits GitHub Apps and 
 - 2026-11-28: Vulnerability reported
 - 2026-11-28: Vulnerability acknowledged
 - 2026-11-30: Fix proposed in #105, pending review
+- 2026-12-02: Advisory written
 - 2026-12-03: Fix merged
 - 2026-12-04: Fixed release published
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Fix

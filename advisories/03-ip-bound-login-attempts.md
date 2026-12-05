@@ -11,10 +11,10 @@
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.1.0 through v0.61.2 binds GitHub device-flow login attempts to client IP. Users sharing the same IP address can hijack each other's logins.
+[Geode Server](https://github.com/geode-sdk/server) v0.1.0 through v0.61.2 binds GitHub device-flow login attempts to client IP address, and the `POST /v1/login/github` endpoint returns an existing unexpired login attempt to any client with the same IP address. A remote attacker who shares a public IP address with a victim (for example, behind CGNAT, a VPN, or a campus or corporate network), or who spoofs the victim's IP address, can obtain the victim's login attempt identifier and poll `POST /v1/login/github/poll` to receive the victim's Geode session once the victim completes the authorization, resulting in account takeover.
 
 ## Affected components
-The affected endpoint was [`/v1/login/github`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L35-L66). The faulty GitHub authentication client was available in [`src/auth/github.rs`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/auth/github.rs#L94-L154).
+The affected endpoint is [`POST /v1/login/github`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L35-L66). The faulty GitHub authentication client is in [`src/auth/github.rs`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/auth/github.rs#L94-L154).
 
 ## Root cause
 The `start_polling_auth` function used the user's IP address as a database key storing current login attempts. This caused users sharing the same IP address (e.g. CGNAT, campus or corporate networks) to hijack each other's sessions, even accidentally.
@@ -105,8 +105,10 @@ CVSS 3.1 uses AC:H and CVSS 4.0 uses AT:P because the attacker needs to share an
 - 2026-11-26: Vulnerability found
 - 2026-11-28: Vulnerability reported
 - 2026-11-28: Vulnerability acknowledged
+- 2026-11-30: Advisory written
 - 2026-12-02: Vulnerability fixed
 - 2026-12-02: Fixed release published
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Official fix

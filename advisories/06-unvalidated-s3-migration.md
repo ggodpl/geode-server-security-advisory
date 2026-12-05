@@ -7,11 +7,11 @@
 | Fixed in | v0.61.4 ([a06a93d](https://github.com/geode-sdk/server/commit/a06a93d8d81aa14aae110ee82e99925c28e1e705)) |
 | CWE | CWE-354 (primary), CWE-367, CWE-252 |
 | CVSS 3.1 | 7.1 - CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N |
-| CVSS 4.0 | 4.9 - CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:H/SI:N/SA:N |
+| CVSS 4.0 | 5.1 - CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:H/SI:L/SA:N |
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.56.0 through v0.61.3 re-fetches download URLs for failed migrations without validation. Attackers can use a redirect URL to modify the download URL between migration attempts.
+[Geode Server](https://github.com/geode-sdk/server) v0.56.0 through v0.61.3 re-downloads mod files from their original download URLs during the startup S3 migration and uploads them to S3 storage without validation for any approved version that failed an earlier S3 upload. An authenticated attacker can use a redirect URL to change the file content between migration attempts.
 
 ## Affected components
 The affected component is the [S3 worker](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/s3_worker.rs).
@@ -178,7 +178,7 @@ The attacker can swap the redirect target to a different download URL after staf
 
 ## Remediation and mitigation steps
 ### Official fix
-Fixed by [#105](https://github.com/geode-sdk/server/pull/105), which adds logging to `send_s3_task` and `upload_mod` and changes the download function in `migrate_one` to `download_mod_hash_comp`.
+Fixed by [#105](https://github.com/geode-sdk/server/pull/105), which adds logging to `send_s3_task` and `upload_mod`, changes the download function in `migrate_one` to `download_mod_hash_comp`, and runs `migrate_existing_mods_to_s3` every 3 hours.
 
 ### Proposed solution
 Instead of downloading with no validation, use a hash-comparing download function (like `download_mod_hash_comp`) and compare the downloaded resource hash with the stored hash. Additionally, add sufficient logging for failed S3 tasks in `send_s3_task` and use the returned boolean value.
@@ -198,13 +198,18 @@ CVSS 3.1 and CVSS 4.0 use PR:L because verification status is required for relia
 ### Attack complexity / Attack requirements
 CVSS 3.1 uses AC:H and CVSS 4.0 uses AT:P because the attacker has to wait for a server restart, which they can't control.
 
+### Integrity
+CVSS 3.1 uses I:L and CVSS 4.0 uses VI:L + SI:L because swapping the mod's contents only matters for unverified developers, who can't cause S3 failures reliably, and because the Geode loader checks the hash of the downloaded mod updates.
+
 ## Timeline
 - 2026-11-25: Vulnerability found
 - 2026-11-26: Vulnerability reported
 - 2026-11-28: Vulnerability acknowledged
 - 2026-11-30: Fix proposed in #105, pending review
+- 2026-12-01: Advisory written
 - 2026-12-03: Fix merged
 - 2026-12-04: Fixed release published
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Fix

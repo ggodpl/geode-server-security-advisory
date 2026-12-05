@@ -11,12 +11,12 @@
 | Reporter | ggodpl |
 
 ## Summary
-[Geode Server](https://github.com/geode-sdk/server) v0.39.2 through v0.61.3 trusts user-controlled `X-Forwarded-For` and `Forwarded` headers. Attackers can spoof their IP address to bypass systems that check client IP.
+[Geode Server](https://github.com/geode-sdk/server) v0.39.2 through v0.61.3 determines the client IP from the user-controlled `X-Forwarded-For` and `Forwarded` headers, via actix-web's `ConnectionInfo::realip_remote_addr`, in the mod version download, GitHub device-flow login, and login polling endpoints. A remote unauthenticated attacker can spoof their IP address to inflate mod download counts, or to bypass the IP binding of GitHub device-flow login attempts to hijack another user's login when combined with [03](./03-ip-bound-login-attempts.md).
 
 ## Affected components
-The affected endpoints are [`/v1/mods/{id}/version/{version}/download`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/mod_versions.rs#L212-L286), [`/v1/login/github/poll`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L146-L245) and [`/v1/login/github`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L35-L66).
+The affected endpoints are [`GET /v1/mods/{id}/version/{version}/download`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/mod_versions.rs#L212-L286), [`POST /v1/login/github/poll`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L146-L245) and [`POST /v1/login/github`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/src/http/endpoints/auth/github.rs#L35-L66).
 
-The affected example nginx configuration is available at [`docs/examples/nginx.example.conf`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/docs/examples/nginx.example.conf#L35).
+The affected example nginx configuration is available at [`docs/examples/nginx.example.conf`](https://github.com/geode-sdk/server/blob/23c6ec81d6a4d6ab1ca7d1e839f0b051950451b9/docs/examples/nginx.example.conf#L35). Due to the code fix from v0.61.4 this example is no longer dangerous.
 
 ## Root cause
 All 3 endpoints use `actix_web::dev::ConnectionInfo::realip_remote_addr` to get the client IP address. That function resolves the address in the following order, taking the leftmost address:
@@ -47,7 +47,7 @@ Fixed by [#106](https://github.com/geode-sdk/server/pull/106), which adds a cust
 ### Deployment mitigation
 The production nginx configuration was changed to clear the `Forwarded` header and to properly overwrite the `X-Forwarded-For` header. No changes were made to the example nginx configuration.
 
-### Alternative solution
+### Proposed solution
 The example nginx configuration should mention the spoofing risk and show an example of how it could be mitigated, such as overwriting the `X-Forwarded-For` header and clearing the `Forwarded` header, or using the `ngx_http_realip_module` for deployments with a CDN in front of them.
 
 For example:
@@ -150,9 +150,11 @@ CVSS scores exclude the chain with [03](./03-ip-bound-login-attempts.md).
 - 2026-11-28: Vulnerability reported
 - 2026-11-28: Vulnerability acknowledged
 - 2026-11-28: Server-side nginx configuration changed to fix the issue
+- 2026-11-30: Advisory written
 - 2026-12-01: An official fix proposed in #106, pending
 - 2026-12-03: Fix merged
 - 2026-12-04: Fixed release published
+- 2026-12-04: Advisory published
 
 ## Important links
 ### Fix
